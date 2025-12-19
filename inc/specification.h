@@ -35,8 +35,8 @@ int abs_v(int a);
 /* fonctions  qui renvoie 1 si le coup est légal 
 (ie l'element choisit peut effectuer ce mouvement )*/
 
-int coupPion(coup c); 
-int coupDame(coup c);
+int coupPion(element board[],coup c); 
+int coupDame(element board[],coup c);
 int coupRoi(coup c);
 int coupFou(coup c);
 int coupTour(coup c);
@@ -46,8 +46,8 @@ int promotion(element board[]);
 /* regarde si le coup est légal et fait le coup */
 
 int testTypeCoup(element board[], coup c);
-int testCoupLegal(element board[],coup c);
-int Coup(element board[],coup c);
+int testCoupLegal(element board[],coup c,enum couleur couleur_active);
+int Coup(element board[],coup c,enum couleur *couleur_active);
 
 /*afficher l'echequier*/
 void affichage_board(element board[]);

@@ -20,6 +20,7 @@ int main(){
 
     int a=1;
     coup c;
+    enum couleur couleur_active=Blanc;
     while(a!=0){
         coup*ptr=&c;
         load_render(renderer,board,assets,backgroundTexture);
@@ -28,6 +29,7 @@ int main(){
         int xd=0;
         int yd=0;
         int click=0;
+        
         while (click==0){
             handle_events(&x,&y,&click);
             SDL_Delay(10);
@@ -42,8 +44,10 @@ int main(){
         }
         c.avance_x=xd-x;
         c.avance_y=yd-y;
-        Coup(board,c);
-        printf("%d %d \n",xd-x,yd-y);
+        Coup(board,c,&couleur_active);
+        
+        printf("c'est au %d de jouer \n",couleur_active);
+        printf("Coup de position = %d || avance_x = %d || avance_y = %d \n", c.position_coup,c.avance_x,c.avance_y);
     }
     
    return 0;
