@@ -4,8 +4,8 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include "../inc/specification.h"
-#define WINDOW_WIDTH 400
-#define WINDOW_HEIGHT 400
+#define WINDOW_WIDTH 500
+#define WINDOW_HEIGHT 500
 
 
 SDL_Texture* loadTexture(const char* path,SDL_Renderer* renderer){
@@ -163,7 +163,7 @@ void handle_events(int *x,int*y,int*click) {
                     *y=mouse_y/(WINDOW_HEIGHT/8);
                     *click=1;
                     // Ici, vous détermineriez quelle case d'échecs a été cliquée
-                    printf("Clic a (%d, %d)\n", *x, *y);
+
                     // update_game_state(state, mouse_x, mouse_y); // Appel à la logique
                 }
                 break;

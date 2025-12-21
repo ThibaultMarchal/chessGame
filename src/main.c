@@ -48,6 +48,7 @@ int main(){
         
         printf("c'est au %d de jouer \n",couleur_active);
         printf("Coup de position = %d || avance_x = %d || avance_y = %d \n", c.position_coup,c.avance_x,c.avance_y);
+        printf("------------------------------------------------------ \n");
     }
     
    return 0;

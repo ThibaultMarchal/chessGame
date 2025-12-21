@@ -271,8 +271,7 @@ int echec(element board[],enum couleur c){
     int posRoi=researchRoi(board,c);
     int x=posRoi%8;
     int y=posRoi/8;
-    printf("%d \n",posRoi);
-
+    
     /* on test de voir si il y a une tour ou une dame qui met en echec sur les lignes du Roi*/
 
     for (int i=0;i<min_abs(x,y);i++){
@@ -339,53 +338,82 @@ int echec(element board[],enum couleur c){
 
     /*on regarde les tours*/
     
-    for (int i=0;i<x;i++){
-        if (board[posRoi+(N+1)*y-i].piece_t==Dame || board[posRoi+(N+1)*y-i].piece_t==Tour){
-                if (board[posRoi+(N+1)*y-i].color!=c && board[posRoi+(N+1)*y-i].color!=Rien){
-                    printf("le roi est en échec par la piece en position : %d \n",posRoi+(N+1)*y-i);
+    for (int i=1;i<x;i++){
+    
+        if (board[posRoi-i].piece_t==Dame || board[posRoi-i].piece_t==Tour){
+                if (board[posRoi-i].color!=c && board[posRoi-i].color!=Rien){
+                    printf("le roi est en échec par la piece en position : %d \n",posRoi-i);
+                    
                     return 1;
                 }
                 else{
                     break;
                 }
-            }
-
-    }
-    for (int i=0;i<(N+1)-x;i++){
-        if (board[posRoi+(N+1)*y+i].piece_t==Dame || board[posRoi+(N+1)*y+i].piece_t==Tour){
-                if (board[posRoi+(N+1)*y+i].color!=c && board[posRoi+(N+1)*y+i].color!=Rien){
-                    printf("le roi est en échec par la piece en position : %d \n",posRoi+(N+1)*y+i);
-                    return 1;
-                }
-                else{
-                    break;
-                }
-            }
+        }
+        if (board[posRoi-i].piece_t!=Vide){
+            break;
+        } 
     }
 
-    for (int i=0;i<y;i++){
-        if (board[posRoi+(N+1)*(-i)+x].piece_t==Dame || board[posRoi+(N+1)*(-i)+x].piece_t==Tour){
-                if (board[posRoi+(N+1)*(-i)+x].color!=c && board[posRoi+(N+1)*(-i)+x].color!=Rien){
-                    printf("le roi est en échec par la piece en position : %d \n",posRoi+(N+1)*(-i)+x);
+    for (int i=1;i<(N+1)-x;i++){
+
+        if (board[posRoi+i].piece_t==Dame || board[posRoi+i].piece_t==Tour){
+                if (board[posRoi+i].color!=c && board[posRoi+i].color!=Rien){
+                    printf("le roi est en échec par la piece en position : %d \n",posRoi+i);
                     return 1;
                 }
                 else{
                     break;
                 }
             }
+        if (board[posRoi+i].piece_t!=Vide){
+            break;
+        } 
     }
 
-    for (int i=0;i<(N+1)-y;i++){
-        if (board[posRoi+(N+1)*i+x].piece_t==Dame || board[posRoi+(N+1)*i+x].piece_t==Tour){
-                if (board[posRoi+(N+1)*i+x].color!=c && board[posRoi+(N+1)*i+x].color!=Rien){
-                    printf("le roi est en échec par la piece en position : %d \n",posRoi+(N+1)*i+x);
+    for (int i=1;i<y;i++){
+
+        if (board[posRoi+(N+1)*(-i)].piece_t==Dame || board[posRoi+(N+1)*(-i)].piece_t==Tour){
+                if (board[posRoi+(N+1)*(-i)].color!=c && board[posRoi+(N+1)*(-i)].color!=Rien){
+                    printf("le roi est en échec par la piece en position : %d \n",posRoi+(N+1)*(-i));
                     return 1;
                 }
                 else{
                     break;
                 }
             }
+        if (board[posRoi+(N+1)*(-i)].piece_t!=Vide){
+            break;
+        } 
     }
+
+    for (int i=1;i<(N+1)-y;i++){
+
+        if (board[posRoi+(N+1)*i].piece_t==Dame || board[posRoi+(N+1)*i].piece_t==Tour){
+                if (board[posRoi+(N+1)*i].color!=c && board[posRoi+(N+1)*i].color!=Rien){
+                    printf("le roi est en échec par la piece en position : %d \n",posRoi+(N+1)*i);
+                    return 1;
+                }
+                else{
+                    break;
+                }
+            }
+        if (board[posRoi+(N+1)*i].piece_t!=Vide){
+            break;
+        } 
+    }
+    /*regarde si il y a des cavaliers*/
+    if ((N+1)-x<1 && (N+1)-y<2){
+        if (board[posRoi+(N+1)*1+2].piece_t=Cavalier && board[posRoi+(N+1)*1+2].color!=c){
+        return 1;
+        }
+    }
+    if (x<1 && (N+1)-y<2){
+        if (board[posRoi+(N+1)*1+2].piece_t=Cavalier && board[posRoi+(N+1)*1+2].color!=c){
+        return 1;
+        }
+    }
+
     return 0;
 
 }
