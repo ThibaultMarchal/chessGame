@@ -268,6 +268,7 @@ int researchRoi(element board[],enum couleur c){
 }
 
 int echec(element board[],enum couleur c){
+    
     int posRoi=researchRoi(board,c);
     int x=posRoi%8;
     int y=posRoi/8;
@@ -289,6 +290,7 @@ int echec(element board[],enum couleur c){
             break;
         } 
     }
+
     for (int i=0;i<min_abs(x,(N+1)-y);i++){
         if (board[posRoi+(N+1)*i-i].piece_t==Dame || board[posRoi+(N+1)*i-i].piece_t==Fou){
                 if (board[posRoi+(N+1)*i-i].color!=c && board[posRoi+(N+1)*i-i].color!=Rien){
@@ -402,18 +404,57 @@ int echec(element board[],enum couleur c){
             break;
         } 
     }
+    
     /*regarde si il y a des cavaliers*/
-    if ((N+1)-x<1 && (N+1)-y<2){
-        if (board[posRoi+(N+1)*1+2].piece_t=Cavalier && board[posRoi+(N+1)*1+2].color!=c){
-        return 1;
-        }
-    }
-    if (x<1 && (N+1)-y<2){
-        if (board[posRoi+(N+1)*1+2].piece_t=Cavalier && board[posRoi+(N+1)*1+2].color!=c){
+
+    if ((N+1)-x>1 && (N+1)-y>2){
+        if (board[posRoi+(N+1)*2+1].piece_t==Cavalier && board[posRoi+(N+1)*2+1].color!=c){
         return 1;
         }
     }
 
+    if ((N+1)-x>2 && (N+1)-y>1){
+        if (board[posRoi+(N+1)*1+2].piece_t==Cavalier && board[posRoi+(N+1)*1+2].color!=c){
+        return 1;
+        }
+    }
+
+    if ((N+1)-x>2 && y>1){
+        if (board[posRoi+(N+1)*(-1)+2].piece_t==Cavalier && board[posRoi+(N+1)*(-1)+2].color!=c){
+        return 1;
+        }
+    }
+
+    if ((N+1)-x>1 && y>2){
+        if (board[posRoi+(N+1)*(-2)+1].piece_t==Cavalier && board[posRoi+(N+1)*(-2)+1].color!=c){
+        return 1;
+        }
+    }
+
+    if (x>1 && (N+1)-y>2){
+        if (board[posRoi+(N+1)*2-1].piece_t==Cavalier && board[posRoi+(N+1)*2-1].color!=c){
+        return 1;
+        }
+    }
+
+    if (x>2 && (N+1)-y>1){
+        if (board[posRoi+(N+1)*1-2].piece_t==Cavalier && board[posRoi+(N+1)*1+2].color!=c){
+        return 1;
+        }
+    }
+    
+    if (x>2 && y>1){
+        if (board[posRoi+(N+1)*(-1)-2].piece_t==Cavalier && board[posRoi+(N+1)*(-1)-2].color!=c){
+        return 1;
+        }
+    }
+    
+    if (x>1 && y>2){
+        if (board[posRoi+(N+1)*(-2)-1].piece_t==Cavalier && board[posRoi+(N+1)*(-2)-1].color!=c){
+        return 1;
+        }
+    }
+    
     return 0;
 
 }
