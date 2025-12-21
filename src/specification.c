@@ -111,6 +111,18 @@ int coupPion(element board[], coup c){
             return 1;
         }
     }
+
+    if ((c.avance_y==2 && board[c.position_coup].color==Blanc && c.position_coup/8==1)||(c.avance_y==-2 && board[c.position_coup].color==Noir && c.position_coup/8==7)){
+        if (c.avance_x==0){
+            if (board[c.position_coup].color==Blanc && (board[c.position_coup+c.avance_y*(N+1)].piece_t!=Vide || board[c.position_coup+c.avance_y*(N+1)*2].piece_t!=Vide)){
+                return 0;
+            }
+            if (board[c.position_coup].color==Noir && (board[c.position_coup-c.avance_y*(N+1)].piece_t!=Vide || board[c.position_coup-c.avance_y*(N+1)*2].piece_t!=Vide)){
+                return 0;
+            }
+            return 1;
+        }
+    }
     return 0;
 }
 
@@ -499,14 +511,10 @@ int echec(element board[],enum couleur c){
             }
         }
     }
-    
-
-    
+      
     return 0;
 
 }
-
-
 
 int testCoupLegal(element board[],coup c,enum couleur couleur_active){
 
