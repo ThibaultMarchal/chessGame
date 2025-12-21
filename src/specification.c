@@ -455,6 +455,53 @@ int echec(element board[],enum couleur c){
         }
     }
     
+    /*on test de voir si il y a des pions qui mettent en echec*/
+    
+    if (board[posRoi].color==Blanc){
+        if (x>0 && x<N+1){
+            if (board[posRoi+(N+1)+1].piece_t==Pion && board[posRoi+(N+1)+1].color!=c){
+                return 1;
+            }
+            if (board[posRoi+(N+1)-1].piece_t==Pion && board[posRoi+(N+1)-1].color!=c){
+                return 1;
+            }
+        }   
+        if (x==0){
+            if (board[posRoi+(N+1)+1].piece_t==Pion && board[posRoi+(N+1)+1].color!=c){
+                return 1;
+            }
+        }
+        if (x==(N+1)){
+            if (board[posRoi+(N+1)-1].piece_t==Pion && board[posRoi+(N+1)-1].color!=c){
+                return 1;
+            }
+        }
+        
+    }
+
+    if (board[posRoi].color==Noir){
+       if (x>0 && x<N+1){
+            if (board[posRoi-(N+1)+1].piece_t==Pion && board[posRoi-(N+1)+1].color!=c){
+                return 1;
+            }
+            if (board[posRoi-(N+1)-1].piece_t==Pion && board[posRoi-(N+1)-1].color!=c){
+                return 1;
+            }
+        } 
+        if (x==0){
+            if (board[posRoi-(N+1)+1].piece_t==Pion && board[posRoi-(N+1)+1].color!=c){
+                return 1;
+            }
+        }
+        if (x==(N+1)){
+            if (board[posRoi-(N+1)-1].piece_t==Pion && board[posRoi-(N+1)-1].color!=c){
+                return 1;
+            }
+        }
+    }
+    
+
+    
     return 0;
 
 }
