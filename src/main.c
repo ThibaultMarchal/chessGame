@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "../inc/specification.h"
 #include "../inc/graphique.h"
-
+#include "../inc/algo_joueur.h"
 
 int main(){
     element board[64];
@@ -45,7 +45,9 @@ int main(){
         c.avance_x=xd-x;
         c.avance_y=yd-y;
         Coup(board,c,&couleur_active);
-        
+        float eval=0;
+        eval=evaluationMateriel(board,couleur_active);
+        printf("evaluation : %f \n",eval);
         printf("c'est au %d de jouer \n",couleur_active);
         printf("Coup de position = %d || avance_x = %d || avance_y = %d \n", c.position_coup,c.avance_x,c.avance_y);
         printf("------------------------------------------------------ \n");

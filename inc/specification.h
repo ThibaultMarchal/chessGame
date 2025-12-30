@@ -3,6 +3,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 
+
 enum typePiece{Vide,Pion,Dame,Roi,Cavalier,Fou,Tour};
 enum couleur{Rien,Blanc,Noir};
 

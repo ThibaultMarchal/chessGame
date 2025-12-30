@@ -4,7 +4,7 @@ LDLIBS := $(shell sdl2-config --libs) -lSDL2_image -lpng -ljpeg
 
 # Exécutable final
 TARGET  := test
-SRC := src/main.c src/specification.c src/graphique.c
+SRC := src/main.c src/specification.c src/graphique.c src/algo_joueur.c
 OBJ := $(SRC:.c=.o)
 
 
@@ -27,6 +27,7 @@ src/%.o: src/%.c
 src/main.o: inc/specification.h
 src/specification.o: inc/specification.h
 src/graphique.o: inc/graphique.h
+src/algo_joueur.o: inc/algo_joueur.h
 
 clean:
 	rm -f $(OBJ) $(TARGET)

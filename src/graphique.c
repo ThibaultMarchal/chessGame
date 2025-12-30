@@ -1,4 +1,4 @@
-# include <stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include "../inc/graphique.h"
 #include <SDL2/SDL.h>
