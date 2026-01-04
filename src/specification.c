@@ -229,19 +229,6 @@ int testTypeCoup(element board[], coup c){
     if (a==Cavalier && coupCavalier(c)==1){
         return 1;
     };
-    
-    if (a==Fou && coupFou(c)==1){
-        
-        /*on regarde si il y des pieces sur le trajet du fou */
-        for (int i=1;i<abs_v(c.avance_x);i++){
-            if (board[c.position_coup+sgn(c.avance_y)*(N+1)*i+sgn(c.avance_x)*i].piece_t!=Vide){
-                printf("il y a une piece sur le trajet de la piece \n");
-                return 0;
-            }
-        }
-
-        return 1;
-    };
 
     if (a==Tour && coupTour(c)==1){
 
@@ -249,8 +236,8 @@ int testTypeCoup(element board[], coup c){
         
         /* cas ou il avance a l'horizontale */
         if (c.avance_x==0){
-            for (int i=1;i<c.avance_y;i++){
-                if (board[c.position_coup+(N+1)*i].piece_t!=Vide){
+            for (int i=1;i<abs_v(c.avance_y);i++){
+                if (board[c.position_coup+(N+1)*i*sgn(c.avance_y)].piece_t!=Vide){
                     printf("il y a une piece sur le trajet de la piece \n");
                     return 0;
                 }
@@ -258,9 +245,9 @@ int testTypeCoup(element board[], coup c){
         }
 
         /*cas ou il regarde a la verticale*/
-        else{
-            for (int i=1;i<c.avance_x;i++){
-                if (board[c.position_coup+i].piece_t!=Vide){
+        if (c.avance_y==0){
+            for (int i=1;i<abs_v(c.avance_x);i++){
+                if (board[c.position_coup+i*sgn(c.avance_x)].piece_t!=Vide){
                     printf("il y a une piece sur le trajet de la piece \n");
                     return 0;
                 }
@@ -514,6 +501,10 @@ int echec(element board[],enum couleur c){
       
     return 0;
 
+}
+
+int echec_et_mat(element board[],enum couleur color){
+    
 }
 
 int testCoupLegal(element board[],coup c,enum couleur couleur_active){

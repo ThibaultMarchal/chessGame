@@ -18,6 +18,8 @@ struct Coup {
     int avance_y;
 };
 
+
+
 typedef struct Element element; 
 typedef struct Coup coup;
 
@@ -32,7 +34,8 @@ void affichage_board(element board[]);
 /* fonction qui renvoie la valeur absolue de a  */
 
 int abs_v(int a);
-
+int sgn(int a);
+int min_abs(int a,int b);
 /* fonctions  qui renvoie 1 si le coup est légal 
 (ie l'element choisit peut effectuer ce mouvement )*/
 

@@ -22,6 +22,10 @@ int main(){
     coup c;
     enum couleur couleur_active=Blanc;
     while(a!=0){
+        if (couleur_active==Noir){
+            bestMouv(board,&couleur_active);
+            couleur_active=Blanc;
+        }
         coup*ptr=&c;
         load_render(renderer,board,assets,backgroundTexture);
         int x=0;
@@ -30,6 +34,8 @@ int main(){
         int yd=0;
         int click=0;
         
+        
+
         while (click==0){
             handle_events(&x,&y,&click);
             SDL_Delay(10);
@@ -47,6 +53,8 @@ int main(){
         Coup(board,c,&couleur_active);
         float eval=0;
         eval=evaluationMateriel(board,couleur_active);
+
+
         printf("evaluation : %f \n",eval);
         printf("c'est au %d de jouer \n",couleur_active);
         printf("Coup de position = %d || avance_x = %d || avance_y = %d \n", c.position_coup,c.avance_x,c.avance_y);
